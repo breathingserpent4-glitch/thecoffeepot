@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Coffee Pot — Classic Comfort, Fresh Brewed Daily</title>
+<meta name="description" content="A cozy roadside American diner serving breakfast, bottomless coffee, and small-town hospitality since 1958." />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Pacifico&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#f7f0df; --brick:#b83a2a; --brick-dark:#8c2a1e;
+    --mustard:#e6b84a; --brown:#3a2418; --muted:#7a6a58;
+    --border:#d8c8ac;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'DM Sans',system-ui,sans-serif;
+    background:var(--cream);color:var(--brown);line-height:1.6;
+    background-image:
+      radial-gradient(circle at 25% 30%, rgba(230,184,74,.08), transparent 50%),
+      radial-gradient(circle at 75% 70%, rgba(184,58,42,.08), transparent 50%);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.08;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  h1,h2,h3{font-family:'Caveat',cursive;font-weight:700;color:var(--brown)}
+  .display{font-family:'Pacifico',cursive;font-weight:400}
+  .script{font-family:'Caveat',cursive}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+    background:rgba(247,240,223,.85);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:4rem;max-width:72rem;margin:0 auto;padding:0 1.25rem}
+  .brand{display:flex;align-items:center;gap:.5rem}
+  .brand-badge{width:2.25rem;height:2.25rem;border-radius:9999px;background:var(--brick);color:var(--cream);
+    display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 4px 10px rgba(0,0,0,.15);transition:transform .3s}
+  .brand:hover .brand-badge{transform:rotate(12deg)}
+  .brand-name{font-family:'Pacifico',cursive;color:var(--brick);font-size:1.25rem}
+  nav ul{list-style:none;display:flex;gap:.25rem}
+  nav a{padding:.5rem .75rem;font-size:.9rem;font-weight:500;color:rgba(58,36,24,.75);border-radius:.5rem;transition:all .2s}
+  nav a:hover,nav a.active{color:var(--brick);background:#efe4cc}
+  .order-btn{padding:.5rem 1rem;border-radius:9999px;background:#e8dcc4;color:var(--muted);
+    font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;cursor:not-allowed;border:none}
+  @media(max-width:768px){nav,.order-btn{display:none}}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;
+    background:linear-gradient(135deg,#e6b84a 0%,#c2632a 50%,#8c2a1e 100%);
+  }
+  .hero-bg::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(to bottom,rgba(58,36,24,.4),rgba(58,36,24,.3),var(--cream))}
+  .hero-content{position:relative;z-index:2;text-align:center;padding:7rem 1.25rem 12rem;max-width:56rem;margin:0 auto}
+  .hero-tag{font-family:'Caveat',cursive;font-size:1.75rem;color:var(--mustard);
+    text-shadow:0 0 10px rgba(184,58,42,.7),0 0 22px rgba(184,58,42,.5);animation:fade .8s ease both}
+  .hero-title{font-family:'Pacifico',cursive;font-size:clamp(3rem,9vw,6rem);color:var(--mustard);
+    margin-top:.75rem;text-shadow:0 4px 20px rgba(0,0,0,.4);animation:fadeUp 1s ease both}
+  .hero-sub{margin-top:1.25rem;font-size:1.125rem;color:#fdf6e3;font-weight:500;animation:fadeUp 1s .15s ease both}
+  .cta-row{margin-top:2.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 1s .3s ease both}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.75rem;border-radius:9999px;
+    font-weight:600;transition:transform .3s,box-shadow .3s;border:2px solid transparent}
+  .btn:hover{transform:translateY(-4px);box-shadow:0 18px 35px -15px rgba(58,36,24,.45)}
+  .btn-primary{background:var(--brick);color:var(--cream);box-shadow:0 10px 25px rgba(184,58,42,.35)}
+  .btn-cream{background:rgba(247,240,223,.95);color:var(--brown);border-color:var(--cream)}
+  .btn-dark{background:var(--brown);color:var(--cream)}
+  .stripe{height:.75rem;background:repeating-linear-gradient(45deg,var(--brick) 0 14px,var(--cream) 14px 28px)}
+
+  /* Sections */
+  section.block{padding:5rem 1.25rem}
+  .center{text-align:center}
+  .eyebrow{font-family:'Caveat',cursive;font-size:1.5rem;color:var(--brick)}
+  h2.section-title{font-family:'Pacifico',cursive;font-size:clamp(2rem,4.5vw,3rem);margin-top:.25rem}
+
+  /* Cards */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+  @media(max-width:900px){.grid-3{grid-template-columns:1fr}}
+  .card{background:#fdf8ea;border-radius:1.25rem;overflow:hidden;border:1px solid var(--border);
+    box-shadow:0 8px 20px rgba(58,36,24,.08);transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 35px -15px rgba(58,36,24,.35)}
+  .card .ph{height:14rem;background:linear-gradient(135deg,#e8c98a,#c2632a);display:flex;align-items:center;justify-content:center;font-size:3rem;color:rgba(255,255,255,.7)}
+  .card .body{padding:1.5rem}
+  .card h3{font-family:'Caveat',cursive;font-size:1.6rem;color:var(--brick)}
+  .card p{margin-top:.5rem;color:var(--muted)}
+
+  /* Promise band */
+  .band{background:var(--brick);color:var(--cream);padding:3.5rem 1.25rem}
+  .band-grid{max-width:72rem;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center}
+  @media(max-width:768px){.band-grid{grid-template-columns:1fr}}
+  .band-icon{font-size:1.75rem;color:var(--mustard)}
+  .band p.label{font-family:'Caveat',cursive;font-size:1.6rem;margin-top:.25rem}
+  .band p.sub{font-size:.875rem;opacity:.8}
+
+  /* Footer */
+  footer{margin-top:5rem;border-top:1px solid var(--border);background:rgba(232,220,196,.5);position:relative;z-index:2}
+  .foot-grid{max-width:72rem;margin:0 auto;padding:2.5rem 1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  @media(max-width:768px){.foot-grid{grid-template-columns:1fr}}
+  footer h3{font-family:'Caveat',cursive;font-size:1.4rem}
+  footer p{color:var(--muted);font-size:.9rem;margin-top:.5rem}
+  .copy{border-top:1px solid var(--border);padding:1rem;text-align:center;font-size:.75rem;color:var(--muted)}
+
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-badge">☕</span>
+      <span class="brand-name">The Coffee Pot</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a class="active" href="#">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <button class="order-btn" disabled title="Coming soon">Order Online</button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-tag">~ since 1958 ~</p>
+    <h1 class="hero-title">The Coffee Pot</h1>
+    <p class="hero-sub">Classic Comfort, Fresh Brewed Daily.</p>
+    <div class="cta-row">
+      <a href="#menu" class="btn btn-primary">☕ View Menu</a>
+      <a href="#visit" class="btn btn-cream">📍 Find Us</a>
+    </div>
+  </div>
+  <div class="stripe" style="position:absolute;bottom:0;left:0;right:0;opacity:.9"></div>
+</section>
+
+<!-- Highlights -->
+<section class="block container">
+  <div class="center">
+    <p class="eyebrow">a warm welcome</p>
+    <h2 class="section-title">Something for every appetite</h2>
+  </div>
+  <div class="grid-3">
+    <article class="card">
+      <div class="ph">🥞</div>
+      <div class="body"><h3>Stacks of Pancakes</h3><p>Buttermilk fluffy, drowned in real maple syrup.</p></div>
+    </article>
+    <article class="card">
+      <div class="ph">🍳</div>
+      <div class="body"><h3>Eggs &amp; Bacon</h3><p>Two eggs your way, thick-cut bacon, hash &amp; toast.</p></div>
+    </article>
+    <article class="card">
+      <div class="ph">☕</div>
+      <div class="body"><h3>Bottomless Coffee</h3><p>Hot, fresh, and forever refilled. The mug never empties.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- Promise band -->
+<section class="band">
+  <div class="band-grid">
+    <div><div class="band-icon">☕</div><p class="label">Fresh Brewed Daily</p><p class="sub">From 6am sharp</p></div>
+    <div><div class="band-icon">⭐</div><p class="label">Family Recipes</p><p class="sub">Three generations</p></div>
+    <div><div class="band-icon">⏰</div><p class="label">Open Every Day</p><p class="sub">Rain, snow, or shine</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="block container center">
+  <h2 class="section-title">Pull up a stool.</h2>
+  <p style="margin-top:1rem;color:var(--muted);font-size:1.125rem">We saved you a seat at the counter. Come hungry — leave happy.</p>
+  <a href="#visit" class="btn btn-dark" style="margin-top:2rem">📍 Get Directions</a>
+</section>
+
+<!-- Footer -->
+<footer id="visit">
+  <div class="foot-grid">
+    <div>
+      <div class="brand"><span class="brand-badge">☕</span><span class="brand-name">The Coffee Pot</span></div>
+      <p>Classic comfort, fresh brewed daily. A small-town diner serving big plates and bottomless cups since 1958.</p>
+    </div>
+    <div>
+      <h3>Stop By</h3>
+      <p>412 Main Street<br>Small Town, USA<br>(555) 010-1958</p>
+    </div>
+    <div>
+      <h3>Open Daily</h3>
+      <p>Mon–Fri · 6am – 8pm<br>Sat–Sun · 7am – 9pm</p>
+    </div>
+  </div>
+  <div class="copy">© 2026 The Coffee Pot Diner · Made with cream &amp; coffee</div>
+</footer>
+
+</body>
+</html>
